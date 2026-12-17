@@ -68,30 +68,33 @@ section+section{border-top:1px solid var(--line);padding-block:38px 48px}
 .filters button:hover{color:var(--accent)}
 .filters span{margin-left:3px;font-size:.86em;font-variant-numeric:tabular-nums;color:var(--date)}
 .filters button[aria-pressed=true] span{color:inherit}
-article{display:grid;grid-template-columns:68px 1fr auto;gap:20px;align-items:start;padding:23px 0 22px;border-bottom:1px solid #e5ebef}
-article time{font-size:1rem;font-variant-numeric:tabular-nums;color:var(--date);padding-top:1px;line-height:1.6}
-article h3{text-wrap:pretty;font-size:1.125rem;line-height:1.42;letter-spacing:-.012em;font-weight:400;color:var(--accent)}
+article{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:15px;align-items:start;padding:10px 0 9px;border-bottom:1px solid #e5ebef}
+article>time{font-size:1rem;font-variant-numeric:tabular-nums;color:var(--date);line-height:1.5;text-align:center}
+article[data-kind="working"]::before{content:"";width:6px;height:6px;justify-self:center;margin-top:calc(.75rem - 3px);border-radius:50%;background:var(--accent)}
+.revision-year{white-space:nowrap;font-variant-numeric:tabular-nums}
+article h3{text-wrap:pretty;font-size:1.125rem;line-height:1.33;letter-spacing:-.012em;font-weight:400;color:var(--accent)}
 article h3 a{color:inherit}
-.authors{margin-top:5px;color:#405264;font-size:1rem;line-height:1.5}
-.venue{color:var(--ink);font-size:.96rem;line-height:1.5;margin-top:3px}
+.authors{margin-top:2px;color:#405264;font-size:1rem;line-height:1.34}
+.venue{color:var(--ink);font-size:.96rem;line-height:1.34}
+article h3+.venue{margin-top:2px}
 .venue .revision{font-weight:700;color:var(--ink);white-space:nowrap}
 .venue cite{font-family:var(--serif);font-size:1.075rem;font-weight:700}
 article[data-stage="manuscript"] cite{font-weight:400}
 /* Slightly strengthen journal names in serif fonts without a medium face. */
 article[data-kind="journal"] .venue cite,
 article[data-stage="revision"] .venue cite{font-weight:400;-webkit-text-stroke:.01em currentColor}
-.links{display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:78px}
+.links{display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:78px}
 .links a{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--accent);font-size:.9rem;border:1px solid #c2d9da;border-radius:5px;line-height:1.4;padding:5px 9px;font-weight:500}
 .links a::before{content:"";background:currentColor;width:15px;height:16px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22' fill='none' stroke='black' stroke-width='1.65' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 3a1 1 0 0 1 1-1h8l5 5v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM11.5 2v5.5H17M6.5 11.4h7m-7 4h5'/%3E%3C/svg%3E") center/contain no-repeat}
 .links a:hover,.more:hover{background:var(--soft);border-color:var(--accent);text-decoration:none}
 #empty{text-align:center;padding:44px 0 62px}
 .more{color:var(--accent);font-weight:500;font-size:.96rem;border:1px solid #b1ccce;border-radius:6px;min-height:42px;padding:8px 20px}
 #clear{margin-top:15px}
-#research{padding-block:45px 40px}
+#research{padding-block:30px 26px}
 #research h1{font-size:clamp(2.35rem,4vw,3rem)}
-#research .filters{margin-top:18px}
-#research .paper-group{border:0;padding:36px 0 0}
-.paper-group h2{font-size:1.75rem;letter-spacing:-.02em;margin-bottom:1px}
+#research .filters{margin-top:10px}
+#research .paper-group{border:0;padding:24px 0 0}
+.paper-group h2{font-size:1.75rem;letter-spacing:-.02em;margin-bottom:5px}
 .paper-group article:last-child{border:0}
 .paper-group:last-of-type{padding-bottom:6px}
 /* Background and service */
@@ -111,7 +114,7 @@ footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid 
   nav{gap:23px}
   h1{gap:14px}
   dl{grid-template-columns:25% 1fr}
-  article{grid-template-columns:50px 1fr auto;gap:16px}
+  article{column-gap:12px}
 }
 @media(max-width:745px){
   :root{--nav-height:99px}
@@ -130,12 +133,19 @@ footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid 
   .intro,address{grid-column:1/-1;margin:0}
   address{gap:6px}
   .filters{gap:0 24px}
-  article{grid-template-columns:auto 1fr;gap:9px 0;position:relative;padding:19px 0}
+  article{grid-template-columns:auto minmax(0,1fr);gap:4px 0;padding:10px 0}
   article>div:first-of-type{grid-column:1/-1}
-  article time{font-size:.93rem;align-self:center}
+  article>time{font-size:.93rem;align-self:center}
   .links{grid-column:2;grid-row:1;flex-direction:row;justify-content:flex-end}
   .links a{padding:3px 7px;font-size:.875rem}
   article h3{font-size:1.065rem}
+  /* Keep the working-paper marker on the title line, with links next to the status. */
+  article[data-kind="working"]{grid-template-columns:15px minmax(0,1fr) auto;gap:0}
+  article[data-kind="working"]::before{justify-self:start;margin-top:calc(.71rem - 3px)}
+  article[data-kind="working"]>div:first-of-type{display:contents}
+  article[data-kind="working"] :is(h3,.authors){grid-column:2/-1}
+  article[data-kind="working"] .venue{grid-column:2;align-self:center}
+  article[data-kind="working"] .links{grid-column:3;grid-row:auto;align-self:end;margin:2px 0 0 6px;min-width:0;flex-direction:column}
   section+section{padding-block:28px 36px}
   h2{font-size:1.85rem}
   #background dl{grid-template-columns:1fr;row-gap:4px}
@@ -154,11 +164,11 @@ footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid 
   .affiliation{grid-column:1/-1;margin:2px 0 0}
   .intro{line-height:1.55}
   address{font-size:.93rem}
-  #research{padding-block:26px}
+  #research{padding-block:20px}
   #research .filters{margin-top:6px}
-  #research .paper-group{padding-top:26px}
+  #research .paper-group{padding-top:20px}
   .paper-group h2{font-size:1.46rem}
-  .research-header{flex-direction:column;align-items:flex-start;gap:16px}
+  .research-header{flex-direction:column;align-items:flex-start;gap:10px}
   .search{width:100%}
   .filters{justify-content:space-between;gap:0 8px;margin-top:6px}
   .filters button{font-size:clamp(.85rem,3.52vw,.95rem);padding:13px 0}
@@ -185,7 +195,8 @@ footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid 
   .wrap{width:100%}
   #profile{padding-block:12px}
   section+section{padding-block:22px}
-  article{break-inside:avoid;grid-template-columns:42px 1fr auto;gap:7px;padding:10px 0}
+  article{break-inside:avoid;grid-template-columns:42px 1fr auto;gap:7px;padding:7px 0}
+  article[data-kind="working"]::before{background:transparent;border:2px solid var(--accent)}
   dt,h2,h3{break-after:avoid}
   dd{break-inside:avoid}
   .links a{border:0}
